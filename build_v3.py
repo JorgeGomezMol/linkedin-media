@@ -11,7 +11,7 @@ SAMPLE = pathlib.Path(__file__).with_name("sample.html").read_text(encoding="utf
 CSS = SAMPLE[SAMPLE.index("<style>") + 7: SAMPLE.index("</style>")]
 PORTRAIT = ""  # no personal photo on the site for now (Jorge, Nov 26 2026)
 
-CAL = "https://app.onecal.io/b/jorge-gomez/jorge-gomez-lets-talk"
+CAL = "https://app.onecal.io/b/jorge-gomez/intro-call"
 WA = "https://wa.me/18402746945?text=" + "Hi%2C%20I%20saw%20the%20Serenium%20website%20and%20would%20like%20to%20talk%20about%20support%20for%20my%20firm."
 EMAIL = "hello@sereniumfinance.com"
 
