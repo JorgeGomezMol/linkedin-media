@@ -9,10 +9,10 @@ OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 LOGO = (sys.argv[2] if len(sys.argv) > 2 else "current").upper()
 SAMPLE = pathlib.Path(__file__).with_name("sample.html").read_text(encoding="utf-8")
 CSS = SAMPLE[SAMPLE.index("<style>") + 7: SAMPLE.index("</style>")]
-PORTRAIT = pathlib.Path(__file__).with_name("portrait.txt").read_text().strip()
+PORTRAIT = ""  # no personal photo on the site for now (Jorge, Nov 26 2026)
 
 CAL = "https://app.onecal.io/b/jorge-gomez/jorge-gomez-lets-talk"
-WA = "https://wa.me/18402746945?text=" + "Hi%20Jorge%2C%20I%20saw%20the%20Serenium%20website%20and%20would%20like%20to%20talk%20about%20support%20for%20my%20firm."
+WA = "https://wa.me/18402746945?text=" + "Hi%2C%20I%20saw%20the%20Serenium%20website%20and%20would%20like%20to%20talk%20about%20support%20for%20my%20firm."
 EMAIL = "hello@sereniumfinance.com"
 
 # ---------- logo options (64x64 viewBox) ----------
@@ -164,7 +164,7 @@ def page(path, title, desc, body, active=""):
 <footer>
   <div class="wrap">
     <div class="grid">
-      <div>{brand()}<p style="margin:14px 0 0;max-width:380px">A Colombia-based bookkeeping and accounting team for U.S. CPA firms, led and reviewed by one controller.</p></div>
+      <div>{brand()}<p style="margin:14px 0 0;max-width:380px">A Colombia-based bookkeeping and accounting team for U.S. CPA firms, with one controller reviewing every file.</p></div>
       <div><h4>Practice</h4><ul><li><a href="/services/">Services</a></li><li><a href="/approach/">Approach</a></li><li><a href="/about/">About</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="{CAL}" target="_blank" rel="noopener">Book a 30-minute call</a></li><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp +1 (840) 274-6945</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
     </div>
@@ -188,7 +188,7 @@ CONTACT_BLOCK = f"""
       <p class="sub" style="margin-bottom:0">Start with a 30-minute call. We'll talk about your firm, the files you'd hand off and whether a test file makes sense. No preparation needed.</p>
     </div>
     <div class="ways">
-      <a class="way primary" href="{CAL}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg><span><b>Book a 30-minute call</b><span>Pick a time on my calendar · U.S. Eastern</span></span></a>
+      <a class="way primary" href="{CAL}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg><span><b>Book a 30-minute call</b><span>Pick a time on our calendar · U.S. Eastern</span></span></a>
       <a class="way" href="{WA}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span><b>WhatsApp or text</b><span>+1 (840) 274-6945</span></span></a>
       <a class="way" href="mailto:{EMAIL}"><svg aria-hidden="true"><use href="#i-mail"/></svg><span><b>Email</b><span>{EMAIL}</span></span></a>
     </div>
@@ -212,7 +212,7 @@ home = f"""
       <p class="q">You keep the client, the review and the signature. We do the preparation.</p>
       <div class="facts">
         <div><b>UTC−5</b><span>all year: New York hours through tax season</span></div>
-        <div><b>8+ yrs</b><span>controller-level accounting for U.S. companies</span></div>
+        <div><b>2 layers</b><span>of review: ours, then yours</span></div>
         <div><b>1 file</b><span>to start. Review it, then decide.</span></div>
         <div><b>EN · ES</b><span>we work in English, in your systems</span></div>
       </div>
@@ -265,7 +265,7 @@ home = f"""
         <li>We only ask for what the work needs: most bookkeeping never requires a Social Security number</li>
         <li>A written confidentiality agreement with your firm before the first file</li>
         <li>We help you put client consent in place where the AICPA confidentiality rules or Section 7216 require it</li>
-        <li>Every file reviewed by Jorge Gomez before it reaches your reviewer</li>
+        <li>Every file reviewed by a senior controller before it reaches your reviewer</li>
       </ul>
     </div>
   </div>
@@ -276,7 +276,7 @@ home = f"""
     <p class="kicker">Questions firms ask</p>
     <h2>Straight answers.</h2>
     <div class="faq" style="margin-top:24px">
-      <details><summary>Who actually does the work?</summary><p>Our accounting team in Colombia does the preparation. Jorge Gomez, a controller with more than eight years of accounting for U.S. companies, leads the team and reviews every file. The same people stay on each client file every month.</p></details>
+      <details><summary>Who actually does the work?</summary><p>Our accounting team in Colombia does the preparation. A senior controller leads the team and reviews every file before it reaches you. The same people stay on each client file every month.</p></details>
       <details><summary>What about time zones?</summary><p>Colombia is on UTC−5 all year and doesn't change for daylight saving time. That's the same clock as New York from November to mid-March and as Chicago the rest of the year. Questions get answered the same day.</p></details>
       <details><summary>Which software do you work in?</summary><p>QuickBooks Online and Xero, plus the payroll providers, payment processors and document tools your clients already use. We work through your firm's access, not our own copies.</p></details>
       <details><summary>Do you prepare tax returns?</summary><p>No. We prepare the books, the trial balance and the workpapers. Your firm prepares, reviews and signs the return.</p></details>
@@ -355,12 +355,12 @@ approach = f"""
       <p class="kicker">A typical month</p>
       <h2>Every file, on a fixed calendar.</h2>
       <p class="sub">The calendar below is an example. Exact dates are agreed with your firm for each client.</p>
-      <div class="quote glass" style="margin-top:8px"><p>I've been the one sending the file to the CPA. I know what the reviewer needs to see when it arrives.</p><span>Jorge Gomez, founder</span></div>
+      <div class="quote glass" style="margin-top:8px"><p>We prepare every file the way we'd want to receive it if we were the reviewer.</p><span>How we work</span></div>
     </div>
     <ol class="timeline">
       <li><span class="d">Days 1–3</span><h3>Activity in</h3><p>Bank, card, payroll and payment-processor activity captured and coded.</p></li>
       <li><span class="d">Days 4–5</span><h3>Everything reconciled</h3><p>Bank, card and loan accounts reconciled; receivables, payables and payroll tied out.</p></li>
-      <li><span class="d">Day 6</span><h3>Controller check</h3><p>Jorge reviews the file. Anything that doesn't make sense gets an answer, not a footnote.</p></li>
+      <li><span class="d">Day 6</span><h3>Controller check</h3><p>A senior controller reviews the file. Anything that doesn't make sense gets an answer, not a footnote.</p></li>
       <li><span class="d">Day 7</span><h3>Ready for your review</h3><p>Close package delivered: reconciliations, open items and notes on anything unusual.</p></li>
       <li><span class="d">After review</span><h3>Your notes, cleared</h3><p>Review notes corrected the same week, and recurring ones added to the client's procedure.</p></li>
     </ol>
@@ -402,46 +402,38 @@ approach = f"""
 # ================= ABOUT =================
 about = f"""
 <section class="page-hero">
-  <div class="wrap about-grid">
-    <div class="portrait"><img src="{PORTRAIT}" alt="Jorge Gomez, founder of Serenium" width="400" height="400"></div>
-    <div class="prose">
-      <p class="kicker">About</p>
-      <h1 style="font-size:clamp(38px,5vw,58px)">Jorge Gomez</h1>
-      <p style="color:var(--accent);font-weight:600;margin-top:10px">Founder · Controller</p>
-      <p class="big">Fourteen years in accounting, more than eight of them at controller level for U.S. companies.</p>
-      <p>I've run the full accounting function for U.S. businesses remotely, led accounting teams of up to five people, built SOPs and onboarding from scratch, and worked closely with several CPA firms, usually as the person preparing the file they would review.</p>
-      <p>Serenium puts that experience at the service of CPA firms: an accounting team in Colombia that I lead and whose work I review before it reaches yours.</p>
-    </div>
+  <div class="wrap">
+    <p class="kicker">About</p>
+    <h1>A small accounting team, built for CPA firms.</h1>
+    <p class="lead">Serenium is a bookkeeping and accounting team based in Colombia. We do the recurring preparation work for U.S. CPA firms, in their systems and under their procedures, with a senior controller reviewing every file.</p>
   </div>
 </section>
 <section class="solid">
   <div class="wrap">
-    <p class="kicker">What I bring</p>
-    <h2>Experience you can check.</h2>
-    <div class="cols" style="margin-top:32px">
-      <div class="box"><h3>Controller-level accounting</h3><p>Month-end close, reconciliations, management reporting, AP and AR processes built from zero.</p></div>
-      <div class="box"><h3>Working with CPA firms</h3><p>Years on the other side of the table: preparing the books, the trial balance and the support a CPA needs.</p></div>
-      <div class="box"><h3>Teams and process</h3><p>Accounting teams of up to five people plus agents in Latin America, with documented SOPs and onboarding.</p></div>
-      <div class="box"><h3>Systems and integrations</h3><p>About eight years in ConnectWise PSA, and experience rebuilding books that don't tie to the systems feeding them.</p></div>
-      <div class="box"><h3>Fraud prevention</h3><p>Three years focused on accounting and financial fraud prevention, framed around the CFE domains.</p></div>
-      <div class="box"><h3>Bilingual</h3><p>English and Spanish, with U.S. and Latin American teams.</p></div>
+    <p class="kicker">How we're built</p>
+    <h2>Four things we don't compromise on.</h2>
+    <div class="cols2" style="margin-top:32px">
+      <div class="box"><span class="n">01</span><h3>Same people on each file</h3><p>Each client file keeps the same preparer and the same reviewer every month, so nobody relearns the client.</p></div>
+      <div class="box"><span class="n">02</span><h3>Two layers of review</h3><p>A senior controller checks every file before it reaches your firm. Your reviewer gets a file to review, not to redo.</p></div>
+      <div class="box"><span class="n">03</span><h3>U.S. hours, in English</h3><p>Colombia is on UTC−5 all year. We work U.S. Eastern business hours and answer the same day.</p></div>
+      <div class="box"><span class="n">04</span><h3>Your systems, your data</h3><p>We work through access your firm grants and can remove, and we only ask for what the work needs.</p></div>
     </div>
   </div>
 </section>
 <section class="solid" style="border-top:0;padding-top:0">
   <div class="wrap split">
     <div>
-      <p class="kicker">Education</p>
-      <h2>Still learning, on purpose.</h2>
-      <p class="sub" style="margin-bottom:20px">Admitted to the <strong style="color:var(--text)">MS in Accounting &amp; Data Analytics at Michigan State University</strong>, starting January 2027 (in progress). Preparing for the CMA and CFE certifications.</p>
-      <div class="chips"><span>MSADA · Michigan State (in progress)</span><span>QuickBooks ProAdvisor</span><span>IMA Professional Member</span><span>ACFE Associate Member</span></div>
+      <p class="kicker">What we work in</p>
+      <h2>The tools your clients already use.</h2>
+      <p class="sub" style="margin-bottom:20px">QuickBooks Online and Xero, plus the payroll providers, payment processors and document tools around them.</p>
+      <div class="chips"><span>QuickBooks Online</span><span>Xero</span><span>Payroll providers</span><span>Payment processors</span><span>U.S. GAAP</span></div>
     </div>
     <div class="box">
       <h3>Straight answers</h3>
       <ul class="incl">
-        <li><b style="color:var(--text)">Not a CPA.</b> Serenium doesn't do audits, reviews or tax returns. We prepare; your firm reviews and signs.</li>
+        <li><b style="color:var(--text)">Not a CPA firm.</b> Serenium doesn't do audits, reviews or tax returns. We prepare; your firm reviews and signs.</li>
         <li><b style="color:var(--text)">Based in Colombia.</b> Serenium Management Group LLC is registered in Wyoming. The team works remotely from Colombia, on U.S. Eastern hours. There is no U.S. office, and we won't pretend otherwise.</li>
-        <li><b style="color:var(--text)">One person accountable.</b> I review every file before it reaches your firm.</li>
+        <li><b style="color:var(--text)">One person accountable.</b> A senior controller reviews every file before it reaches your firm.</li>
       </ul>
     </div>
   </div>
@@ -461,7 +453,7 @@ contact = f"""
 <section class="solid">
   <div class="wrap contact-grid">
     <div class="ways">
-      <a class="way primary" href="{CAL}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg><span><b>Book a 30-minute call</b><span>Pick a time on my calendar · U.S. Eastern</span></span></a>
+      <a class="way primary" href="{CAL}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg><span><b>Book a 30-minute call</b><span>Pick a time on our calendar · U.S. Eastern</span></span></a>
       <a class="way" href="{WA}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span><b>WhatsApp or text</b><span>+1 (840) 274-6945</span></span></a>
       <a class="way" href="mailto:{EMAIL}"><svg aria-hidden="true"><use href="#i-mail"/></svg><span><b>Email</b><span>{EMAIL}</span></span></a>
       <p class="note" style="margin-top:10px">Monday to Friday, 9 a.m. to 5 p.m. U.S. Eastern.</p>
@@ -524,7 +516,7 @@ pages = {
     "index.html": page("/", "Serenium · Offshore bookkeeping & accounting for U.S. CPA firms", "A Colombia-based bookkeeping and accounting team for U.S. CPA firms: monthly bookkeeping, month-end close, catch-up and tax-season support, reviewed by one controller.", home),
     "services/index.html": page("/services/", "Services · Serenium", "Test file, monthly bookkeeping and close, catch-up and cleanup, and tax-season support for U.S. CPA firms.", services, "/services/"),
     "approach/index.html": page("/approach/", "Approach · Serenium", "How Serenium works with CPA firms: a fixed calendar for each client file, controller review, and your firm's final review.", approach, "/approach/"),
-    "about/index.html": page("/about/", "About Jorge Gomez · Serenium", "Jorge Gomez: 14 years in accounting, 8+ at controller level for U.S. companies, leading Serenium's accounting team in Colombia.", about, "/about/"),
+    "about/index.html": page("/about/", "About · Serenium", "Serenium: a Colombia-based bookkeeping and accounting team for U.S. CPA firms, with a senior controller reviewing every file.", about, "/about/"),
     "contact/index.html": page("/contact/", "Contact · Serenium", "Book a 30-minute call, send a WhatsApp or email Serenium.", contact, "/contact/"),
 }
 for rel, content in pages.items():
