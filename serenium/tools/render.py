@@ -13,6 +13,8 @@ Layout fields:
   quote      title (one strong sentence), body (optional attribution / context)
 Optional: footer (defaults to "Fractional controller  ·  English / Español")
           format  "li" (default, 1200x627 LinkedIn) | "ig" (1080x1350 Instagram/Facebook feed)
+          theme   "ledger" (default, cream paper) | "glass" (v2 brand: dark mesh, sage accent, Inter + Caslon,
+                  matches sereniumfinance.com and the v2 LinkedIn banners; "li" format only)
 """
 import json, sys, html, pathlib
 from playwright.sync_api import sync_playwright
@@ -82,7 +84,74 @@ html.ig .mark {{ font-size: 42px; border-bottom-width: 5px; }}
 def esc(s):
     return html.escape(s or "")
 
+GLASS_MARK = ('<circle cx="32" cy="32" r="29" fill="#0C1017" stroke="#9CC3AE" stroke-width="2.4"/>'
+              '<path transform="matrix(-1 0 0 1 64 0)" d="M32 3a14.5 14.5 0 0 1 0 29a14.5 14.5 0 0 0 0 29" fill="none" stroke="#F2F4F7" stroke-width="2.6" stroke-linecap="round"/>')
+
+GLASS_CSS = f"""
+@font-face {{ font-family: 'CaslonDisplay'; src: url('{FONTS}/LibreCaslonDisplay-Regular.ttf'); }}
+@font-face {{ font-family: 'CaslonText'; src: url('{FONTS}/LibreCaslonText-Italic.ttf'); font-style: italic; }}
+@font-face {{ font-family: 'InterL'; src: url('{FONTS}/Inter-Regular.ttf'); font-weight: 400; }}
+@font-face {{ font-family: 'InterL'; src: url('{FONTS}/Inter-Medium.ttf'); font-weight: 500; }}
+@font-face {{ font-family: 'InterL'; src: url('{FONTS}/Inter-SemiBold.ttf'); font-weight: 600; }}
+* {{ box-sizing: border-box; margin: 0; padding: 0; }}
+html, body {{ width: 1200px; height: 627px; }}
+body {{ background: #0C1017; color: #F2F4F7; font-family: 'InterL', sans-serif; position: relative; overflow: hidden; }}
+.m {{ position: absolute; border-radius: 50%; filter: blur(110px); }}
+.page {{ position: absolute; left: 92px; right: 92px; top: 62px; bottom: 56px; display: flex; flex-direction: column; }}
+.kicker {{ font-weight: 600; font-size: 16px; letter-spacing: .16em; text-transform: uppercase; color: #9CC3AE; }}
+.content {{ flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px; }}
+.title {{ font-family: 'CaslonDisplay', Georgia, serif; font-size: 64px; line-height: 1.06; letter-spacing: -.005em; text-wrap: balance; max-width: 960px; }}
+.title.long {{ font-size: 52px; }}
+.body {{ font-size: 25px; line-height: 1.45; color: #C3CAD4; max-width: 900px; text-wrap: pretty; }}
+.rule {{ width: 72px; height: 3px; background: #9CC3AE; border-radius: 2px; }}
+.num {{ font-family: 'CaslonDisplay', Georgia, serif; font-size: 176px; line-height: .9; color: #9CC3AE; white-space: nowrap; }}
+.row {{ display: flex; gap: 52px; align-items: center; }}
+.list {{ display: grid; grid-template-columns: 54px 1fr; font-size: 26px; color: #E3E7EC; }}
+.list span {{ padding: 12px 0; border-top: 1px solid rgba(255,255,255,.14); }}
+.list .n {{ font-weight: 600; font-size: 15px; letter-spacing: .1em; color: #9CC3AE; padding-top: 18px; }}
+.quote {{ font-family: 'CaslonText', Georgia, serif; font-style: italic; font-size: 48px; line-height: 1.22; text-wrap: balance; max-width: 980px; }}
+.body.small {{ font-size: 22px; }}
+.title.listtitle {{ font-size: 42px; }}
+.body.attr {{ font-size: 19px; color: #9AA3AF; letter-spacing: .02em; }}
+.foot {{ display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: #9AA3AF; }}
+.chip {{ display: flex; align-items: center; gap: 12px; padding: 9px 16px 9px 10px; border-radius: 14px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); }}
+.chip svg {{ width: 30px; height: 30px; }}
+.chip b {{ font-family: 'CaslonDisplay', Georgia, serif; font-weight: 400; font-size: 22px; color: #F2F4F7; }}
+"""
+
+def build_glass(spec):
+    lay = spec.get("layout", "concept")
+    title = esc(spec.get("title"))
+    body = esc(spec.get("body"))
+    long_cls = " long" if len(spec.get("title", "")) > 42 else ""
+    if lay == "concept":
+        inner = f'<div class="rule"></div><p class="title{long_cls}">{title}</p>' + (f'<p class="body">{body}</p>' if body else "")
+    elif lay == "number":
+        inner = (f'<div class="row"><span class="num">{esc(spec.get("number"))}</span>'
+                 f'<div style="display:flex;flex-direction:column;gap:16px;min-width:0">'
+                 f'<p class="title long">{title}</p>' + (f'<p class="body small">{body}</p>' if body else "") + '</div></div>')
+    elif lay == "checklist":
+        items = spec.get("items", [])
+        rows = "".join(f'<span class="n">{i + 1:02d}</span><span>{esc(t)}</span>' for i, t in enumerate(items))
+        inner = f'<p class="title listtitle">{title}</p><div class="list">{rows}</div>'
+    elif lay == "quote":
+        inner = f'<div class="rule"></div><p class="quote">{title}</p>' + (f'<p class="body attr">{body}</p>' if body else "")
+    else:
+        raise ValueError(f"unknown layout {lay}")
+    footer = esc(spec.get("footer", "Bookkeeping & accounting  ·  sereniumfinance.com"))
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{GLASS_CSS}</style></head><body>
+<div class="m" style="width:640px;height:520px;left:-220px;top:-260px;background:#1F3B66;opacity:.62"></div>
+<div class="m" style="width:560px;height:480px;right:-160px;bottom:-280px;background:#2E5A4A;opacity:.6"></div>
+<div class="page">
+  <p class="kicker">{esc(spec.get("kicker"))}</p>
+  <div class="content">{inner}</div>
+  <div class="foot"><span class="chip"><svg viewBox="0 0 64 64">{GLASS_MARK}</svg><b>Serenium</b></span><span>{footer}</span></div>
+</div></body></html>"""
+
 def build(spec):
+    if spec.get("theme") == "glass":
+        return build_glass(spec)
     lay = spec.get("layout", "concept")
     title = esc(spec.get("title"))
     body = esc(spec.get("body"))
