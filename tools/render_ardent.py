@@ -93,7 +93,7 @@ def build(s):
         else:
             inner = (f'<div class="fit" style="font-size:46px;font-weight:500;color:{GRAY};line-height:1.3">{E(s["setup"])}</div>'
                      f'<div class="title fit" style="font-size:92px;font-weight:900;letter-spacing:-.015em;margin-top:40px">{E(s["punch"])}</div>')
-        return page(1200, 1200, "#FFFFFF", INK, CAT[t], inner, "Chicago · Tampa · Bogotá"), (1200, 1200)
+        return page(1200, 1200, "#FFFFFF", INK, CAT[t], inner, "Chicago · Tampa · Latin America · Dubai"), (1200, 1200)
     if t == "tier":
         cols = {"S": (EMBER, "#FFFFFF"), "A": (NAVY, "#FFFFFF"), "B": (STEEL, INK), "C": ("#C5D0DA", INK), "F": ("#D9DDE2", INK)}
         rows = ""
