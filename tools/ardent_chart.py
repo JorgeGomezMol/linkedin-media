@@ -94,7 +94,7 @@ body{{width:{W}px;height:{H}px;background:#FFFFFF;color:#1A1A1A;font-family:'Int
 <div class="fade" style="position:absolute;left:80px;right:80px;top:990px;font-size:22px;line-height:1.45">{take}</div>
 <div style="position:absolute;left:80px;right:80px;bottom:44px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px">
 <div style="font-size:16px;color:#555;line-height:1.5">{E(s["source"])}</div>
-<img src="file://{BR}/wordmark-ink.svg" style="height:26px;flex:none"></div></body></html>"""
+<img src="file://{BR}/wordmark-ink-v2.svg" style="height:26px;flex:none"></div></body></html>"""
     return page, L
 
 

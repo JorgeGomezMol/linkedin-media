@@ -39,7 +39,7 @@ while(m.scrollHeight>m.clientHeight+1&&g<40){els.forEach(e=>{e.style.fontSize=(p
 return g}"""
 
 
-def page(w, h, bg, fg, cat, inner, foot_left, logo="wordmark-ink", tabc=NAVY, catc=NAVY, footc=GRAY):
+def page(w, h, bg, fg, cat, inner, foot_left, logo="wordmark-ink-v2", tabc=NAVY, catc=NAVY, footc=GRAY):
     return f"""<html><head><meta charset="utf-8"><style>{BASE}
 body{{width:{w}px;height:{h}px;background:{bg};color:{fg}}}</style></head><body>
 <div style="position:absolute;left:80px;top:0;width:110px;height:10px;background:{tabc}"></div>
@@ -72,7 +72,7 @@ def build(s):
                  f'<div class="title fit" style="font-size:56px;color:#FFFFFF">{E(s["title"])}</div>')
         if s.get("sub"): inner += f'<div class="sub fit" style="color:#C9D6E2;margin-top:24px">{E(s["sub"])}</div>'
         foot = (s.get("source") or "") + (". " if s.get("source") and not s["source"].endswith(".") else " ") + DISC
-        return page(1200, 1200, NAVY, "#FFFFFF", CAT[t], inner, foot.strip(), "wordmark-white", tabc="#FFFFFF", catc=STEEL, footc="#C9D6E2"), (1200, 1200)
+        return page(1200, 1200, NAVY, "#FFFFFF", CAT[t], inner, foot.strip(), "wordmark-white-v2", tabc="#FFFFFF", catc=STEEL, footc="#C9D6E2"), (1200, 1200)
     if t == "read":
         inner = f'<div class="title fit" style="font-size:78px">{E(s["title"])}</div>'
         if s.get("org"): inner += f'<div class="fit" style="font-size:34px;font-weight:500;color:{GRAY};margin-top:20px">{E(s["org"])}</div>'
@@ -107,7 +107,7 @@ body{{width:1080px;height:1350px;background:#FFFFFF;color:{INK}}} .main{{left:56
 <div style="position:absolute;left:56px;right:56px;top:60px"><div style="font-size:74px;font-weight:900;letter-spacing:-.01em;line-height:1">{E(s["title"])}</div>
 <div style="font-size:30px;font-weight:500;color:{GRAY};margin-top:12px">{E(s.get("subtitle",""))}</div></div>
 <div class="main"><div style="border:4px solid {INK};border-bottom:0">{rows}</div></div>
-<div style="position:absolute;left:56px;right:56px;bottom:44px;display:flex;justify-content:flex-end"><img src="file://{BR}/wordmark-ink.svg" style="height:28px"></div></body></html>"""
+<div style="position:absolute;left:56px;right:56px;bottom:44px;display:flex;justify-content:flex-end"><img src="file://{BR}/wordmark-ink-v2.svg" style="height:28px"></div></body></html>"""
         return h, (1080, 1350)
     raise ValueError(t)
 
